@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Portfolio</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <!-- Stylesheet -->
     <link rel="stylesheet" href="CSS/style.css">
 </head>
@@ -15,8 +17,8 @@
             <div class="logo">My Portfolio</div>
             <ul>
                 <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <button id="theme-toggle" aria-label="Toggle Dark Mode">Dark Mode 🌙</button>
@@ -28,10 +30,9 @@
         <!-- Hero Section -->
         <section id="hero">
             <div class="hero-content">
-                <h1>Welcome to My World</h1>
-                <!-- Tagline / One-liner here -->
+                <h1>Welcome to My Portfolio!</h1>
                 <p class="tagline">
-                    <!-- Insert your tagline here (e.g., "Building seamless web experiences") -->
+                    Second best AI Engineer in the world
                 </p> 
             </div>
         </section>
@@ -80,30 +81,35 @@
             <h2>My Projects</h2>
             <div class="projects-grid">
                 
-                <!-- Project 1 -->
                 <article class="project-card">
-                    <div class="project-info">
-                        <h3>Linear Transformation Visualizer</h3>
-                        <p>
-                            A Telegram bot that visualizes linear transformations in 2D, built by Manim and PyTelegramBotAPI.
-                        </p>
-                        <div class="project-image">
-                            <img src="assets/images/LinearTransform.png" alt="Project 1" height="500">
+                    <i class="fa fa-external-link project-icon" aria-hidden="true"></i>
+                    <a href="https://github.com/megaunit/transform_bot" target="_blank" style="text-decoration: none; color: inherit;">
+                        <div class="project-info">
+                            <h3>Linear Transformation Visualizer</h3>
+                            <p>
+                                A Telegram bot that visualizes linear transformations in 2D, built by Manim and PyTelegramBotAPI.
+                            </p>
+                            <div class="project-image">
+                                <img src="assets/images/LinearTransform.png" alt="Project 1">
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 </article>
 
                 <!-- Project 2 -->
                 <article class="project-card">
-                    <div class="project-info">
-                        <h3>PenaltyOracle</h3>
-                        <p>
-                            An AI system that analyzes soccer penalty-kick videos by predicting the ball's trajectory, calculating objective metrics like expected goals on target (xGOT) and shot-style insights.
-                        </p>
-                        <div class="project-image">
-                            <img src="assets/images/PenaltyOracle.jpg" alt="Project 2" height="400">
+                    <i class="fa fa-external-link project-icon" aria-hidden="true"></i>
+                    <a href="assets/pdf/PenaltyOracleReport.pdf" target="_blank" style="text-decoration: none; color: inherit;">
+                        <div class="project-info">
+                            <h3>PenaltyOracle</h3>
+                            <p>
+                                An AI system that analyzes soccer penalty-kick videos by predicting the ball's trajectory, calculating objective metrics like expected goals on target (xGOT) and shot-style insights.
+                            </p>
+                            <div class="project-image">
+                                <img src="assets/images/PenaltyOracle.jpg" alt="Project 2">
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 </article>
 
             </div>
@@ -114,10 +120,18 @@
             <h2>Achievements</h2>
             <ul class="achievements-list">
                 <!-- List your achievements -->
-                <li>Ranked top 15 out of 10,000+ in KAUST Academy program based on AI proficiency to attend
-an intensive AI program at the University of Oxford campus.</li>
-                <li>Prestigious, extremely selective scholarship (~150 top Saudi students) to fund their undergraduate studies
-in world’s leading universities.</li>
+                <li>
+                    <div>
+                        <h3>University of Oxford Summer Programme</h3>
+                        <p>Ranked top 15 out of 10,000+ in KAUST Academy program based on AI proficiency to attend an intensive AI program at the University of Oxford campus.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>KAUST Gifted Student Program</h3>
+                        <p>Prestigious, extremely selective scholarship (~150 top Saudi students) to fund their undergraduate studies in world’s leading universities.</p>
+                    </div>
+                </li>
             </ul>
         </section>
 
