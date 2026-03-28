@@ -63,3 +63,42 @@ document.addEventListener('DOMContentLoaded', () => {
     // Start typing after a short delay
     setTimeout(typeWriter, 500);
 });
+
+// Simple Modal Functions
+function showOxfordModal() {
+    document.getElementById("oxfordModal").style.display = "block";
+}
+function hideOxfordModal() {
+    document.getElementById("oxfordModal").style.display = "none";
+}
+
+function showKGSPModal() {
+    document.getElementById("kgspModal").style.display = "block";
+}
+function hideKGSPModal() {
+    document.getElementById("kgspModal").style.display = "none";
+}
+
+var currentOxfordImage = 1;
+function nextOxfordImg() {
+    if (currentOxfordImage === 1) {
+        document.getElementById("oxfordImg").src = "assets/images/Oxford2.jpeg";
+        currentOxfordImage = 2;
+    }
+}
+function prevOxfordImg() {
+    if (currentOxfordImage === 2) {
+        document.getElementById("oxfordImg").src = "assets/images/Oxford1.jpeg";
+        currentOxfordImage = 1;
+    }
+}
+
+// Close modal when clicking outside of it
+window.onclick = function(event) {
+    if (event.target == document.getElementById("oxfordModal")) {
+        hideOxfordModal();
+    }
+    if (event.target == document.getElementById("kgspModal")) {
+        hideKGSPModal();
+    }
+}
