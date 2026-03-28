@@ -2,22 +2,86 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeToggle = document.getElementById('theme-toggle'); // to change button text later
     const htmlElement = document.documentElement; // to change theme on demand
 
-    // Light mode by default
-    htmlElement.setAttribute('data-theme', 'light');
-    themeToggle.innerText = 'Dark Mode ☀️';
+    // Helper function for friendly, non-alarming error messages
+    function showThemeErrorToast(message) {
+        if (document.getElementById("theme-error-toast")) return;
+        var toast = document.createElement("div");
+        toast.id = "theme-error-toast";
+        toast.innerHTML = "ℹ️ " + message;
+        toast.style.position = "fixed";
+        toast.style.bottom = "20px";
+        toast.style.right = "20px";
+        toast.style.backgroundColor = "#3b82f6"; // Friendly blue color, not red/alarming
+        toast.style.color = "white";
+        toast.style.padding = "14px 20px";
+        toast.style.borderRadius = "8px";
+        toast.style.fontSize = "0.95rem";
+        toast.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
+        toast.style.zIndex = "9999";
+        toast.style.cursor = "pointer";
+        toast.style.opacity = "0"; // Start hidden
+        toast.style.transform = "translateY(20px)"; // Start lower
+        toast.style.transition = "opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)";
+        
+        // Remove toast with transition on click
+        toast.onclick = function() { 
+            toast.style.opacity = "0";
+            toast.style.transform = "translateY(20px)";
+            setTimeout(function() { if (toast.parentNode) toast.remove(); }, 400); 
+        };
+        
+        document.body.appendChild(toast);
+        
+        // Trigger fade-in next frame
+        setTimeout(function() {
+            toast.style.opacity = "1";
+            toast.style.transform = "translateY(0)";
+        }, 10);
+        
+        // Auto-dismiss smoothly after 5 seconds
+        setTimeout(function() {
+            toast.style.opacity = "0";
+            toast.style.transform = "translateY(20px)";
+            setTimeout(function() { if (toast.parentNode) toast.remove(); }, 400); 
+        }, 5000);
+    }
+
+    // Load saved theme from localStorage, default to light
+    var savedTheme = 'light';
+    try {
+        var stored = localStorage.getItem('theme');
+        if (stored) {
+            savedTheme = stored;
+        } else {
+            // If data is missing (e.g., cleared by user), show the message
+            showThemeErrorToast("No saved theme found. Defaulting to light mode.");
+            localStorage.setItem('theme', 'light'); // Save the default so it only alerts once
+        }
+    } catch (e) {
+        showThemeErrorToast("Could not load your theme preference. Defaulting to light mode.");
+    }
+    
+    htmlElement.setAttribute('data-theme', savedTheme);
+    if (savedTheme === 'dark') {
+        themeToggle.innerText = 'Light Mode ☀️';
+    } else {
+        themeToggle.innerText = 'Dark Mode 🌙';
+    }
 
     // Dark mode toggle on button click (DOM)
     themeToggle.addEventListener('click', () => {
         const currentTheme = htmlElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
         
-        if (currentTheme === 'dark') {
-            htmlElement.setAttribute('data-theme', 'light');
-            themeToggle.innerText = 'Dark Mode 🌙';
-            localStorage.setItem('theme', 'light');
-        } else {
-            htmlElement.setAttribute('data-theme', 'dark');
-            themeToggle.innerText = 'Light Mode ☀️';
-            localStorage.setItem('theme', 'dark');
+        // Apply instantly
+        htmlElement.setAttribute('data-theme', newTheme);
+        themeToggle.innerText = newTheme === 'dark' ? 'Light Mode ☀️' : 'Dark Mode 🌙';
+        
+        // Save quietly if possible, show friendly toast on failure
+        try {
+            localStorage.setItem('theme', newTheme);
+        } catch (e) {
+            showThemeErrorToast("Sorry, we couldn't save your theme preference right now.");
         }
     });
 
@@ -66,17 +130,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Simple Modal Functions
 function showOxfordModal() {
-    document.getElementById("oxfordModal").style.display = "block";
+    document.getElementById("oxfordModal").classList.add("show");
 }
 function hideOxfordModal() {
-    document.getElementById("oxfordModal").style.display = "none";
+    document.getElementById("oxfordModal").classList.remove("show");
 }
 
 function showKGSPModal() {
-    document.getElementById("kgspModal").style.display = "block";
+    document.getElementById("kgspModal").classList.add("show");
 }
 function hideKGSPModal() {
-    document.getElementById("kgspModal").style.display = "none";
+    document.getElementById("kgspModal").classList.remove("show");
 }
 
 var currentOxfordImage = 1;
